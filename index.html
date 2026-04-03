@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Changer on one click</title>
+</head>
+<body>
+    <h1>Theme Changer</h1>
+<button id="btn">Click Here!</button>
+
+<script>
+  let Btn = document.getElementById("btn");
+  let Body = document.body;
+
+  let savedTheme = localStorage.getItem("theme") || "light";
+
+  let applyTheme = (theme) => {
+    if (theme === "dark") {
+      Body.style.backgroundColor = "black";
+      Body.style.color = "white";
+    } else {
+      Body.style.backgroundColor = "white";
+      Body.style.color = "black";
+    }
+  };
+
+  applyTheme(savedTheme);
+
+  let themeChanger = () => {
+    let currentTheme = localStorage.getItem("theme") || "light";
+    let newTheme = currentTheme === "light" ? "dark" : "light";
+    localStorage.setItem("theme", newTheme);
+    applyTheme(newTheme);
+  };
+
+  Btn.addEventListener("click", themeChanger);
+</script>
+</body>
+</html>
+</html>
